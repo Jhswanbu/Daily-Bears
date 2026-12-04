@@ -128,7 +128,7 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(-
 <script>
 (function(){
 var MON=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
-var MIN="2026-11-30",D,S,ts=[],dates=[],cl=[],events=[],eras=[],bears=[],sel,svg=document.getElementById("chart");
+var MIN="2026-11-30",D,S,TR=null,ts=[],dates=[],cl=[],trTs=[],trDates=[],trCl=[],events=[],eras=[],bears=[],sel,svg=document.getElementById("chart");
 function $(i){return document.getElementById(i)}
 function el(tag,cls,txt){var e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e}
 function fd(s){var p=s.split("-").map(Number);return MON[p[1]-1]+" "+p[2]+", "+p[0]}
@@ -137,6 +137,8 @@ function addDays(s,n){var d=new Date(tsOf(s)+n*864e5);return d.toISOString().sli
 function fmt(n){return n.toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2})}
 function pct(a,b){var v=(b/a-1)*100;return (v>=0?"+":"")+v.toFixed(1)+"%"}
 function idxOnOrBefore(d){var lo=0,hi=dates.length-1,r=-1;while(lo<=hi){var m=(lo+hi)>>1;if(dates[m]<=d){r=m;lo=m+1}else hi=m-1}return r}
+function trIdxOnOrBefore(d){var lo=0,hi=trDates.length-1,r=-1;while(lo<=hi){var m=(lo+hi)>>1;if(trDates[m]<=d){r=m;lo=m+1}else hi=m-1}return r}
+function retSince(d){var k=trIdxOnOrBefore(d);if(k>=0&&trCl.length)return{v:pct(trCl[k],trCl[trCl.length-1]),basis:"total return"};var i=idxOnOrBefore(d);if(i>=0)return{v:pct(cl[i],cl[cl.length-1]),basis:"price only"};return null}
 function link(e){var a=el("a",null,"Source");a.target="_blank";a.rel="noopener noreferrer";
  a.href=e.u?e.u:"https://en.wikipedia.org/wiki/Special:Search?go=Go&search="+encodeURIComponent(e.w||e.t);return a}
 function stat(k,v){var s=el("div","stat");s.appendChild(el("div","k",k));s.appendChild(el("div","v",v));return s}
@@ -162,10 +164,10 @@ function render(){
   var g=el("div","grid"),last=cl.length-1;
   g.appendChild(stat("S&P 500 close, "+fd(dates[i0]),fmt(cl[i0])));
   var j=idxOnOrBefore(addDays(d,365));
-  if(addDays(d,365)<=dates[last])g.appendChild(stat("One year later, "+fd(dates[j]),fmt(cl[j])+" ("+pct(cl[i0],cl[j])+")"));
-  g.appendChild(stat("Latest close, "+fd(dates[last]),fmt(cl[last])+" ("+pct(cl[i0],cl[last])+" since)"));
+  if(addDays(d,365)<=dates[last]){var rj=retSince(dates[j]);g.appendChild(stat("One year later, "+fd(dates[j]),fmt(cl[j])+" ("+pct(cl[i0],cl[j])+" price)"))}
+  var rs=retSince(d);g.appendChild(stat("Latest close, "+fd(dates[last]),fmt(cl[last])));if(rs)g.appendChild(stat("S&P 500 return since "+fd(dates[i0]),rs.v+" ("+rs.basis+")"));
   c.appendChild(g);
-  c.appendChild(el("p","note","Price changes only, dividends excluded. Past performance is not indicative of future results."));
+  c.appendChild(el("p","note","Return since uses the S&P 500 Total Return index (dividends reinvested) where available, price return otherwise. Past performance is not indicative of future results."));
  }else{
   c.appendChild(el("p","note","Daily index data begins November 30, 2026, so no closing level is shown for this date."));
  }
@@ -175,14 +177,14 @@ function render(){
 function draw(){
  var W=svg.parentNode.clientWidth-32;if(W<280)W=280;var H=W<520?280:360;
  var L=46,R=12,T=12,B=26,n=cl.length,t0=ts[0],t1=ts[n-1];
- var ymin=2000,ymax=8000;
+ var lo=Math.min.apply(null,cl),hi=Math.max.apply(null,cl),pad=Math.max((hi-lo)*0.15,25);var ymin=lo-pad,ymax=hi+pad;
  function X(t){return L+(t-t0)/(t1-t0)*(W-L-R)}
  function Y(v){return T+(1-(v-ymin)/(ymax-ymin))*(H-T-B)}
  var cs=getComputedStyle(document.documentElement);
  var mute=cs.getPropertyValue("--mute").trim(),line=cs.getPropertyValue("--line").trim(),idx=cs.getPropertyValue("--idx").trim(),fill=cs.getPropertyValue("--idx-fill").trim(),alarm=cs.getPropertyValue("--alarm").trim(),selc=cs.getPropertyValue("--sel").trim();
  var h="",p="";
- for(var v=2000;v<=8000;v+=1000){var y=Y(v);h+='<line x1="'+L+'" x2="'+(W-R)+'" y1="'+y+'" y2="'+y+'" stroke="'+line+'" stroke-width="1"/><text x="'+(L-6)+'" y="'+(y+4)+'" text-anchor="end" font-size="11" fill="'+mute+'">'+v.toLocaleString("en-US")+'</text>'}
- for(var yr=2017;yr<=2026;yr++){var x=X(Date.UTC(yr,0,1));h+='<text x="'+x+'" y="'+(H-8)+'" text-anchor="middle" font-size="11" fill="'+mute+'">'+yr+'</text>'}
+ for(var s5=0;s5<=4;s5++){var v=ymin+(ymax-ymin)*s5/4,y=Y(v);h+='<line x1="'+L+'" x2="'+(W-R)+'" y1="'+y+'" y2="'+y+'" stroke="'+line+'" stroke-width="1"/><text x="'+(L-6)+'" y="'+(y+4)+'" text-anchor="end" font-size="11" fill="'+mute+'">'+Math.round(v).toLocaleString("en-US")+'</text>'}
+ if(t1-t0<62*864e5){for(var di=0;di<n;di++){var x=X(ts[di]);h+='<text x="'+x+'" y="'+(H-8)+'" text-anchor="middle" font-size="11" fill="'+mute+'">'+fd(dates[di]).replace(", 20",", \u2019")+'</text>'}}else{for(var yr=new Date(t0).getUTCFullYear();yr<=new Date(t1).getUTCFullYear();yr++){var x=X(Date.UTC(yr,0,1));if(x<L||x>W-R)continue;h+='<text x="'+x+'" y="'+(H-8)+'" text-anchor="middle" font-size="11" fill="'+mute+'">'+yr+'</text>'}}
  for(var i=0;i<n;i++)p+=(i?"L":"M")+X(ts[i]).toFixed(1)+" "+Y(cl[i]).toFixed(1);
  h+='<path d="'+p+'L'+X(t1)+' '+Y(ymin)+'L'+X(t0)+' '+Y(ymin)+'Z" fill="'+fill+'"/><path d="'+p+'" fill="none" stroke="'+idx+'" stroke-width="1.6" stroke-linejoin="round"/>';
  events.forEach(function(e){var k=idxOnOrBefore(e.d);if(k<0)return;h+=e.f?'<circle cx="'+X(ts[k]).toFixed(1)+'" cy="'+Y(cl[k]).toFixed(1)+'" r="5" fill="'+cs.getPropertyValue("--panel").trim()+'" stroke="'+alarm+'" stroke-width="2.5"/>':'<circle cx="'+X(ts[k]).toFixed(1)+'" cy="'+Y(cl[k]).toFixed(1)+'" r="4" fill="'+alarm+'" stroke="'+cs.getPropertyValue("--panel").trim()+'" stroke-width="1"/>'});
@@ -226,19 +228,19 @@ function renderBears(){
    var c=el("div","call");c.appendChild(el("div","d",fd(b.d)));
    var t=el("div",null,b.t+" ");var a=el("a",null,"Source");a.href=b.u;a.target="_blank";a.rel="noopener noreferrer";t.appendChild(a);c.appendChild(t);
    var k=idxOnOrBefore(b.d);
-   c.appendChild(el("div","lv",k>=0?"S&P 500 then "+fmt(cl[k])+" → latest "+fmt(cl[last])+" ("+pct(cl[k],cl[last])+", price only)":"Daily index data for this date is not shown."));
+   var rb=k>=0?retSince(b.d):null;c.appendChild(el("div","lv",k>=0?"S&P 500 then "+fmt(cl[k])+" → latest "+fmt(cl[last])+(rb?" ("+rb.v+" since, "+rb.basis+")":""):"Daily index data for this date is not shown."));
    s.appendChild(c)});
   box.appendChild(s)});
 }
 
-Promise.all([fetch("data.json").then(function(r){return r.json()}),fetch("sp500.json").then(function(r){return r.json()})]).then(function(r){
- D=r[0];S=r[1];events=D.events.slice().sort(function(a,b){return a.d<b.d?-1:a.d>b.d?1:0});eras=D.eras;bears=D.bears;
+Promise.all([fetch("data.json").then(function(r){return r.json()}),fetch("sp500.json").then(function(r){return r.json()}),fetch("sp500tr.json").then(function(r){return r.ok?r.json():null}).catch(function(){return null})]).then(function(r){
+ D=r[0];S=r[1];TR=r[2];if(TR)TR.forEach(function(x){trDates.push(x[0]);trCl.push(x[1]);trTs.push(tsOf(x[0]))});events=D.events.slice().sort(function(a,b){return a.d<b.d?-1:a.d>b.d?1:0});eras=D.eras;bears=D.bears;
  S.forEach(function(x){dates.push(x[0]);cl.push(x[1]);ts.push(tsOf(x[0]))});
  $("pick").min=MIN;$("pick").max=dates[dates.length-1];
- $("src").textContent="Source: S&P 500 daily closes from FRED, Federal Reserve Bank of St. Louis (S&P Dow Jones Indices), "+fd(dates[0])+" to "+fd(dates[dates.length-1])+". Event dates and headlines compiled by TSA Wealth Management from public sources.";
+ $("src").textContent="Source: S&P 500 daily closes from FRED, Federal Reserve Bank of St. Louis (S&P Dow Jones Indices), "+fd(dates[0])+" to "+fd(dates[dates.length-1])+". Total return: S&P 500 Total Return index (^SP500TR), Yahoo Finance. Event dates and headlines compiled by TSA Wealth Management from public sources.";
  renderBears();
  var h=location.hash.slice(1);
- setDate(/^\d{4}-\d{2}-\d{2}$/.test(h)?h:"2020-03-23",true);
+ setDate(/^\d{4}-\d{2}-\d{2}$/.test(h)?h:dates[dates.length-1],true);
 }).catch(function(){$("card").textContent="The data files could not be loaded. Reload the page to try again."});
 
 fetch("feed.json").then(function(r){return r.ok?r.json():null}).then(function(F){
