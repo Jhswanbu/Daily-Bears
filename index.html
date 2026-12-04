@@ -72,6 +72,14 @@
  .bear .call{margin:10px 0 10px 12px}
  .bear .call .t{font-size:15px}
  .bear .call .d,.bear .call .lv{color:var(--dim);font-size:12px}
+ .bearlink{display:block;width:100%;text-align:left;background:none;border:none;border-top:1px solid var(--border);padding:10px 2px;font-size:17px;color:var(--accent);cursor:pointer}
+ .bearlink:first-of-type{border-top:none}
+ .bearlink .cnt{color:var(--dim);font-size:12px}
+ .bearpanel{border-top:1px solid var(--border);padding:6px 0 2px}
+ .bearpanel .call{margin:10px 0 10px 12px}
+ .bearpanel .call .t{font-size:17px;line-height:1.4}
+ .bearpanel .call .d,.bearpanel .call .lv{color:var(--dim);font-size:12px}
+ .closex{background:var(--surface-alt);color:var(--text);border:1px solid var(--border);border-radius:8px;padding:4px 12px;font-size:13px;cursor:pointer;margin:6px 0 4px}
  .sec-title{font-size:20px;font-weight:600;margin:0 0 6px}
  .sec-note{color:var(--dim);font-size:14px;margin:0 0 6px}
  footer{color:var(--dim);font-size:12px}
@@ -257,15 +265,26 @@ function renderBears(){
  $("bearscard").hidden=false;
  var box=$("bears"),who={},order=[];
  bears.forEach(function(b){if(!who[b.who]){who[b.who]=[];order.push(b.who)}who[b.who].push(b)});
- order.forEach(function(n){
-  var s=el("div","bear");s.appendChild(el("h3","serif",n+" · "+who[n].length+(who[n].length===1?" call":" calls")));
-  who[n].slice().sort(function(a,b){return a.d<b.d?-1:1}).forEach(function(b){
+ var panel=el("div","bearpanel");panel.hidden=true;var open=null;
+ function close(){panel.hidden=true;panel.textContent="";open=null}
+ function show(n){
+  if(open===n){close();return}
+  open=n;panel.textContent="";
+  who[n].slice().sort(function(a,b){return a.d<b.d?1:-1}).forEach(function(b){
    var c=el("div","call");c.appendChild(el("div","d",fd(b.d)));
-   var t=el("div","t",b.t+" ");if(b.u)t.appendChild(link(b.u));c.appendChild(t);
+   var t=el("div","t serif",b.t+" ");if(b.u)t.appendChild(link(b.u));c.appendChild(t);
    var k=idxOnOrBefore(b.d),rb=retSince(b.d);
-   if(k>=0)c.appendChild(el("div","lv","S&P 500 then "+fmt(cl[k])+" → latest "+fmt(cl[cl.length-1])+(rb?" ("+rb.v+" since, "+rb.basis+")":"")));
-   s.appendChild(c)});
-  box.appendChild(s)});
+   if(k>=0)c.appendChild(el("div","lv","S&P 500 then "+fmt(cl[k])+" \u2192 latest "+fmt(cl[cl.length-1])+(rb?" ("+rb.v+" since, "+rb.basis+")":"")));
+   panel.appendChild(c)});
+  var x=el("button","closex","Close");x.type="button";x.addEventListener("click",close);panel.appendChild(x);
+  panel.hidden=false;
+ }
+ order.forEach(function(n){
+  var b=el("button","bearlink serif",n+" ");b.type="button";
+  b.appendChild(el("span","cnt","\u00b7 "+who[n].length+(who[n].length===1?" call":" calls")));
+  b.addEventListener("click",function(){show(n)});
+  box.appendChild(b)});
+ box.appendChild(panel);
 }
 
 function tfetch(u){return fetch(u).then(function(r){return r.ok?r.json():null}).catch(function(){return null})}
