@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reasons to Sell</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,500;8..60,700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Plan: editorial ledger. Ink-navy text on pale paper, one amber "alarm" accent for reasons, teal for the index line. Chart on top, picker and result card below, permabear ledger last. */
+:root{--bg:#f6f7f9;--panel:#ffffff;--ink:#14202e;--mute:#566475;--line:#d9dee5;--alarm:#b4540a;--alarm-bg:#fbeedd;--idx:#0f5c6e;--idx-fill:rgba(15,92,110,.10);--sel:#14202e;--display:"Source Serif 4",Georgia,"Times New Roman",serif;--body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#0f1720;--panel:#16212d;--ink:#e8edf3;--mute:#9aa8b8;--line:#2a3846;--alarm:#f0a35c;--alarm-bg:#2b2116;--idx:#5cc3d6;--idx-fill:rgba(92,195,214,.12);--sel:#e8edf3}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#0f1720;--panel:#16212d;--ink:#e8edf3;--mute:#9aa8b8;--line:#2a3846;--alarm:#f0a35c;--alarm-bg:#2b2116;--idx:#5cc3d6;--idx-fill:rgba(92,195,214,.12);--sel:#e8edf3}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--body)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.wrap{max-width:1000px;margin:0 auto;padding:20px 16px 48px;display:flex;flex-direction:column;gap:20px}
+.draft{font-size:12px;color:var(--mute);border:1px dashed var(--line);padding:6px 10px;border-radius:6px}
+h1{font:700 clamp(28px,5vw,42px)/1.1 var(--display);margin:0;text-wrap:balance}
+.lede{margin:8px 0 0;color:var(--mute);max-width:65ch}
+.brand{font-size:13px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--idx)}
+</style>
+<main class="wrap">
+  <div class="draft">Draft for compliance review. Not approved for client distribution.</div>
+  <header>
+    <div class="brand">TSA Wealth Management</div>
+    <h1>Pick any day. There was a reason to sell.</h1>
+    <p class="lede">Every date since the March 2009 low had a headline, a forecast or a fear that could have talked an investor out of the market. Choose a day and see what was being said, then see what the index did afterward.</p>
+  </header>
+</main>
+
+<style>
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px}
+.controls{display:flex;flex-wrap:wrap;gap:10px;align-items:end}
+.controls label{display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--mute)}
+input[type=date]{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:8px 10px;min-height:40px}
+button{font:inherit;font-weight:500;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:8px 14px;min-height:40px;cursor:pointer}
+button:hover{border-color:var(--idx)}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(--idx);outline-offset:2px}
+#chart{width:100%;display:block;cursor:crosshair;touch-action:manipulation}
+.readout{font-size:13px;color:var(--mute);min-height:20px;font-variant-numeric:tabular-nums;margin-top:6px}
+.note{font-size:13px;color:var(--mute);margin:6px 0 0}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--mute);margin-top:6px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;background:var(--alarm)}
+</style>
+<div class="wrap" style="padding-top:0;padding-bottom:0">
+  <section class="panel" aria-label="S&amp;P 500 chart and date picker">
+    <div class="controls">
+      <label for="pick">Date<input type="date" id="pick"></label>
+      <button type="button" id="prev">Earlier reason</button>
+      <button type="button" id="next">Later reason</button>
+      <button type="button" id="rand">Random day</button>
+    </div>
+    <svg id="chart" role="img" aria-label="S&amp;P 500 daily closing level, December 2016 to December 2026, with markers for dated reasons to sell"></svg>
+    <div class="readout" id="readout" aria-live="off"></div>
+    <div class="legend"><span><i></i>Historical reason to sell</span><span><i style="background:var(--panel);border:2.5px solid var(--alarm);width:11px;height:11px"></i>Daily feed item</span><span>Click the chart or a dot to jump to that day</span></div>
+    <p class="note">The daily line begins December 5, 2016. Reasons from 2009 onward are available through the date picker.</p>
+  </section>
+</div>
+
+<style>
+.card{display:flex;flex-direction:column;gap:14px}
+.card h2{font:700 24px/1.2 var(--display);margin:0;text-wrap:balance}
+.kicker{font-size:13px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--alarm)}
+.reason{background:var(--alarm-bg);border-left:4px solid var(--alarm);padding:12px 14px;border-radius:0 8px 8px 0}
+.reason .d{font-size:13px;color:var(--mute);font-variant-numeric:tabular-nums}
+.reason .t{font-size:18px;font-weight:500;margin:2px 0}
+.reason a,.bear a,.card a{color:var(--idx)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.stat{border:1px solid var(--line);border-radius:8px;padding:10px 12px}
+.stat .k{font-size:12px;color:var(--mute)}
+.stat .v{font:600 22px/1.2 var(--display);font-variant-numeric:tabular-nums}
+.era{color:var(--mute);max-width:70ch}
+.era b{color:var(--ink)}
+.empty{color:var(--mute)}
+</style>
+<div class="wrap" style="padding-top:0;padding-bottom:0">
+  <section class="panel card" id="card" aria-live="polite" aria-label="Reason to sell for the selected day"></section>
+</div>
+
+<style>
+.feed h2{font:700 24px/1.2 var(--display);margin:0}
+.feed{display:flex;flex-direction:column;gap:14px}
+.idxrow{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.fi{padding:8px 0;border-top:1px solid var(--line);font-size:15px}
+.fi .d{font-size:13px;color:var(--mute);font-variant-numeric:tabular-nums}
+</style>
+<div class="wrap" style="padding-top:0;padding-bottom:0">
+  <section class="panel feed" id="feed" aria-label="Daily feed" hidden>
+    <h2>Daily doom feed</h2>
+    <p class="era" style="margin:0">Added each morning: negative headlines and posts urging investors to sell, with a running tally for each tracked commentator.</p>
+    <div class="idxrow" id="fidx"></div>
+    <div id="flist"></div>
+  </section>
+</div>
+<style>
+.bears{display:flex;flex-direction:column;gap:16px}
+.bears h2{font:700 24px/1.2 var(--display);margin:0}
+.bear{border-top:1px solid var(--line);padding-top:12px}
+.bear h3{margin:0 0 6px;font-size:17px}
+.call{display:grid;grid-template-columns:110px 1fr;gap:4px 12px;padding:8px 0;font-size:15px}
+.call .d{font-size:13px;color:var(--mute);font-variant-numeric:tabular-nums}
+.call .lv{grid-column:2;font-size:13px;color:var(--mute);font-variant-numeric:tabular-nums}
+@media (max-width:480px){.call{grid-template-columns:1fr}.call .lv{grid-column:1}}
+</style>
+<div class="wrap" style="padding-top:0;padding-bottom:0">
+  <section class="panel bears" aria-label="Permabear ledger">
+    <h2>The permabear ledger</h2>
+    <p class="era" style="margin:0">Some commentators have warned of a crash for years. Each entry shows the date of the warning, the S&amp;P 500 close that day where daily data is available, and the latest close. These are paraphrases of public remarks, linked to the source.</p>
+    <div id="bears" class="bears"></div>
+  </section>
+</div>
+
+<style>
+.disc{font-size:12px;color:var(--mute);display:flex;flex-direction:column;gap:8px}
+</style>
+<div class="wrap" style="padding-top:0">
+  <footer class="disc">
+    <p id="src" style="margin:0"></p>
+    <p style="margin:0">This material is for informational and illustrative purposes only and is not investment advice or a recommendation to buy or sell any security. The events and commentary shown are examples of headlines and forecasts that could have led investors to reduce risk in their portfolios; no one can know in advance which warnings will prove right. Past performance is not indicative of future results. Index levels are S&amp;P 500 price levels and do not include dividends, fees or expenses. Indices are unmanaged and not available for direct investment. Selling to avoid a decline also requires deciding when to buy back in; missing a market's best days can materially reduce long-term results, and investing involves risk, including loss of principal. Commentary attributed to third parties reflects their views, not those of TSA Wealth Management, and is paraphrased from the cited public sources.</p>
+  </footer>
+</div>
+
+<script>
+(function(){
+var MON=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+var MIN="2009-03-09",D,S,ts=[],dates=[],cl=[],events=[],eras=[],bears=[],sel,svg=document.getElementById("chart");
+function $(i){return document.getElementById(i)}
+function el(tag,cls,txt){var e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e}
+function fd(s){var p=s.split("-").map(Number);return MON[p[1]-1]+" "+p[2]+", "+p[0]}
+function tsOf(s){var p=s.split("-").map(Number);return Date.UTC(p[0],p[1]-1,p[2])}
+function addDays(s,n){var d=new Date(tsOf(s)+n*864e5);return d.toISOString().slice(0,10)}
+function fmt(n){return n.toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2})}
+function pct(a,b){var v=(b/a-1)*100;return (v>=0?"+":"")+v.toFixed(1)+"%"}
+function idxOnOrBefore(d){var lo=0,hi=dates.length-1,r=-1;while(lo<=hi){var m=(lo+hi)>>1;if(dates[m]<=d){r=m;lo=m+1}else hi=m-1}return r}
+function link(e){var a=el("a",null,"Source");a.target="_blank";a.rel="noopener noreferrer";
+ a.href=e.u?e.u:"https://en.wikipedia.org/wiki/Special:Search?go=Go&search="+encodeURIComponent(e.w||e.t);return a}
+function stat(k,v){var s=el("div","stat");s.appendChild(el("div","k",k));s.appendChild(el("div","v",v));return s}
+
+function render(){
+ var d=sel,c=$("card");c.textContent="";
+ var exact=events.filter(function(e){return e.d===d});
+ var before=null,after=null;
+ for(var i=0;i<events.length;i++){if(events[i].d<d)before=events[i];if(events[i].d>d&&!after)after=events[i]}
+ var era=eras.filter(function(e){return e.a<=d&&d<=e.b})[0];
+ c.appendChild(el("div","kicker","Reason to sell on"));
+ c.appendChild(el("h2",null,fd(d)));
+ function block(e,label){var r=el("div","reason");var dd=el("div","d",label+" · "+fd(e.d));r.appendChild(dd);r.appendChild(el("div","t",e.t));var p=el("div","d");p.appendChild(link(e));r.appendChild(p);return r}
+ if(exact.length){exact.forEach(function(e){c.appendChild(block(e,"That day"))})}
+ else{
+  c.appendChild(el("p","empty","No single headline is logged for this exact date. These are the closest dated reasons on either side."));
+  if(before)c.appendChild(block(before,"Most recent before"));
+  if(after)c.appendChild(block(after,"Next after"));
+ }
+ if(era){var p=el("p","era");p.appendChild(el("b",null,"The worry of the era: "+era.t+". "));p.appendChild(document.createTextNode(era.s));c.appendChild(p)}
+ var i0=idxOnOrBefore(d);
+ if(i0>=0){
+  var g=el("div","grid"),last=cl.length-1;
+  g.appendChild(stat("S&P 500 close, "+fd(dates[i0]),fmt(cl[i0])));
+  var j=idxOnOrBefore(addDays(d,365));
+  if(addDays(d,365)<=dates[last])g.appendChild(stat("One year later, "+fd(dates[j]),fmt(cl[j])+" ("+pct(cl[i0],cl[j])+")"));
+  g.appendChild(stat("Latest close, "+fd(dates[last]),fmt(cl[last])+" ("+pct(cl[i0],cl[last])+" since)"));
+  c.appendChild(g);
+  c.appendChild(el("p","note","Price changes only, dividends excluded. Past performance is not indicative of future results."));
+ }else{
+  c.appendChild(el("p","note","Daily index data begins December 5, 2016, so no closing level is shown for this date."));
+ }
+ draw();
+}
+
+function draw(){
+ var W=svg.parentNode.clientWidth-32;if(W<280)W=280;var H=W<520?280:360;
+ var L=46,R=12,T=12,B=26,n=cl.length,t0=ts[0],t1=ts[n-1];
+ var ymin=2000,ymax=8000;
+ function X(t){return L+(t-t0)/(t1-t0)*(W-L-R)}
+ function Y(v){return T+(1-(v-ymin)/(ymax-ymin))*(H-T-B)}
+ var cs=getComputedStyle(document.documentElement);
+ var mute=cs.getPropertyValue("--mute").trim(),line=cs.getPropertyValue("--line").trim(),idx=cs.getPropertyValue("--idx").trim(),fill=cs.getPropertyValue("--idx-fill").trim(),alarm=cs.getPropertyValue("--alarm").trim(),selc=cs.getPropertyValue("--sel").trim();
+ var h="",p="";
+ for(var v=2000;v<=8000;v+=1000){var y=Y(v);h+='<line x1="'+L+'" x2="'+(W-R)+'" y1="'+y+'" y2="'+y+'" stroke="'+line+'" stroke-width="1"/><text x="'+(L-6)+'" y="'+(y+4)+'" text-anchor="end" font-size="11" fill="'+mute+'">'+v.toLocaleString("en-US")+'</text>'}
+ for(var yr=2017;yr<=2026;yr++){var x=X(Date.UTC(yr,0,1));h+='<text x="'+x+'" y="'+(H-8)+'" text-anchor="middle" font-size="11" fill="'+mute+'">'+yr+'</text>'}
+ for(var i=0;i<n;i++)p+=(i?"L":"M")+X(ts[i]).toFixed(1)+" "+Y(cl[i]).toFixed(1);
+ h+='<path d="'+p+'L'+X(t1)+' '+Y(ymin)+'L'+X(t0)+' '+Y(ymin)+'Z" fill="'+fill+'"/><path d="'+p+'" fill="none" stroke="'+idx+'" stroke-width="1.6" stroke-linejoin="round"/>';
+ events.forEach(function(e){var k=idxOnOrBefore(e.d);if(k<0)return;h+=e.f?'<circle cx="'+X(ts[k]).toFixed(1)+'" cy="'+Y(cl[k]).toFixed(1)+'" r="5" fill="'+cs.getPropertyValue("--panel").trim()+'" stroke="'+alarm+'" stroke-width="2.5"/>':'<circle cx="'+X(ts[k]).toFixed(1)+'" cy="'+Y(cl[k]).toFixed(1)+'" r="4" fill="'+alarm+'" stroke="'+cs.getPropertyValue("--panel").trim()+'" stroke-width="1"/>'});
+ var k=idxOnOrBefore(sel);
+ if(k>=0&&sel>=dates[0]){var sx=X(ts[k]);h+='<line x1="'+sx+'" x2="'+sx+'" y1="'+T+'" y2="'+(H-B)+'" stroke="'+selc+'" stroke-width="1.5" stroke-dasharray="4 3"/><circle cx="'+sx+'" cy="'+Y(cl[k])+'" r="6" fill="none" stroke="'+selc+'" stroke-width="2"/>'}
+ svg.setAttribute("viewBox","0 0 "+W+" "+H);svg.setAttribute("width",W);svg.setAttribute("height",H);svg.innerHTML=h;
+ svg._m={W:W,H:H,L:L,R:R,t0:t0,t1:t1,Y:Y,X:X};
+}
+
+function setDate(d,noHash){
+ if(d<MIN)d=MIN;var mx=dates[dates.length-1];if(d>mx)d=mx;
+ sel=d;$("pick").value=d;render();
+ if(!noHash)try{history.replaceState(null,"","#"+d)}catch(e){}
+}
+function pointDate(ev){
+ var r=svg.getBoundingClientRect(),m=svg._m,px=(ev.clientX-r.left)*(m.W/r.width),py=(ev.clientY-r.top)*(m.H/r.height);
+ var best=null,bd=1e9;
+ events.forEach(function(e){var k=idxOnOrBefore(e.d);if(k<0)return;var dx=m.X(ts[k])-px,dy=m.Y(cl[k])-py,dd=Math.sqrt(dx*dx+dy*dy);if(dd<bd){bd=dd;best=e}});
+ if(best&&bd<12)return {d:best.d,px:px};
+ var t=m.t0+(px-m.L)/(m.W-m.L-m.R)*(m.t1-m.t0);if(t<m.t0)t=m.t0;if(t>m.t1)t=m.t1;
+ var k=0,bk=1e18;var lo=0,hi=ts.length-1;while(lo<hi){var mid=(lo+hi)>>1;if(ts[mid]<t)lo=mid+1;else hi=mid}k=lo;if(k>0&&t-ts[k-1]<ts[k]-t)k--;
+ return {d:dates[k],px:px};
+}
+svg.addEventListener("click",function(ev){setDate(pointDate(ev).d)});
+svg.addEventListener("pointermove",function(ev){var q=pointDate(ev),k=dates.indexOf(q.d);$("readout").textContent=k>=0?fd(q.d)+" · S&P 500 close "+fmt(cl[k]):""});
+svg.addEventListener("pointerleave",function(){$("readout").textContent=""});
+$("pick").addEventListener("change",function(){if(this.value)setDate(this.value)});
+$("prev").addEventListener("click",function(){var t=null;events.forEach(function(e){if(e.d<sel)t=e.d});if(t)setDate(t)});
+$("next").addEventListener("click",function(){var t=null;for(var i=0;i<events.length;i++){if(events[i].d>sel){t=events[i].d;break}}if(t)setDate(t)});
+$("rand").addEventListener("click",function(){var a=tsOf(MIN),b=ts[ts.length-1];setDate(new Date(a+Math.random()*(b-a)).toISOString().slice(0,10))});
+window.addEventListener("resize",function(){if(ts.length)draw()});
+window.addEventListener("hashchange",function(){var h=location.hash.slice(1);if(/^\d{4}-\d{2}-\d{2}$/.test(h)&&h!==sel)setDate(h,true)});
+
+function renderBears(){
+ var box=$("bears"),who={},order=[];
+ bears.forEach(function(b){if(!who[b.who]){who[b.who]=[];order.push(b.who)}who[b.who].push(b)});
+ var last=cl.length-1;
+ order.forEach(function(n){
+  var s=el("div","bear");s.appendChild(el("h3",null,n));
+  who[n].sort(function(a,b){return a.d<b.d?-1:1}).forEach(function(b){
+   var c=el("div","call");c.appendChild(el("div","d",fd(b.d)));
+   var t=el("div",null,b.t+" ");var a=el("a",null,"Source");a.href=b.u;a.target="_blank";a.rel="noopener noreferrer";t.appendChild(a);c.appendChild(t);
+   var k=idxOnOrBefore(b.d);
+   c.appendChild(el("div","lv",k>=0?"S&P 500 then "+fmt(cl[k])+" → latest "+fmt(cl[last])+" ("+pct(cl[k],cl[last])+", price only)":"Daily index data for this date is not shown."));
+   s.appendChild(c)});
+  box.appendChild(s)});
+}
+
+Promise.all([fetch("data.json").then(function(r){return r.json()}),fetch("sp500.json").then(function(r){return r.json()})]).then(function(r){
+ D=r[0];S=r[1];events=D.events.slice().sort(function(a,b){return a.d<b.d?-1:a.d>b.d?1:0});eras=D.eras;bears=D.bears;
+ S.forEach(function(x){dates.push(x[0]);cl.push(x[1]);ts.push(tsOf(x[0]))});
+ $("pick").min=MIN;$("pick").max=dates[dates.length-1];
+ $("src").textContent="Source: S&P 500 daily closes from FRED, Federal Reserve Bank of St. Louis (S&P Dow Jones Indices), "+fd(dates[0])+" to "+fd(dates[dates.length-1])+". Event dates and headlines compiled by TSA Wealth Management from public sources.";
+ renderBears();
+ var h=location.hash.slice(1);
+ setDate(/^\d{4}-\d{2}-\d{2}$/.test(h)?h:"2020-03-23",true);
+}).catch(function(){$("card").textContent="The data files could not be loaded. Reload the page to try again."});
+
+fetch("feed.json").then(function(r){return r.ok?r.json():null}).then(function(F){
+ if(!F||!F.items||!F.items.length)return;
+ $("feed").hidden=false;
+ var by={},cut=addDays(F.updated,-30);
+ F.items.forEach(function(i){if(!i.who)return;var o=by[i.who]||(by[i.who]={all:0,m:0});o.all++;if(i.d>=cut)o.m++});
+ Object.keys(by).sort(function(a,b){return by[b].m-by[a].m}).forEach(function(n){$("fidx").appendChild(stat(n,by[n].m+" in 30 days ("+by[n].all+" since "+fd(F.start)+")"))});
+ F.items.forEach(function(i){events.push({d:i.d,t:(i.who?i.who+": ":"")+i.t+" ("+i.src+")",u:i.u,f:1})});
+ events.sort(function(a,b){return a.d<b.d?-1:a.d>b.d?1:0});render();
+ F.items.slice().sort(function(a,b){return a.d<b.d?1:-1}).slice(0,40).forEach(function(i){
+  var r=el("div","fi"),d=el("div","d",fd(i.d)+" · "+(i.who?i.who+" · ":"")+i.src);r.appendChild(d);
+  var t=el("div",null,i.t+" "),a=el("a",null,"Source");a.href=i.u;a.target="_blank";a.rel="noopener noreferrer";t.appendChild(a);r.appendChild(t);$("flist").appendChild(r)});
+}).catch(function(){});
+})();
+</script>
+</body>
+</html>
