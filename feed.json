@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-03",
+ "updated": "2026-12-04",
  "start": "2026-11-30",
  "items": [
   {
@@ -64,6 +64,27 @@
    "src": "YouTube",
    "t": "The Gabelli portfolio manager said the S&P 500 could pull back 15%-20% toward 6,500 and warned more dips are ahead.",
    "u": "https://www.youtube.com/watch?v=BdInBF4cC2A"
+  },
+  {
+   "d": "2026-12-04",
+   "who": null,
+   "src": "Seeking Alpha",
+   "t": "Urges investors to sell the bounce, warning the S&P 500's rebound hit resistance and the crash will resume as the Fed hikes and Iran escalation looms.",
+   "u": "https://seekingalpha.com/article/4974810-sp-500-sell-the-bounce-crash-to-resume"
+  },
+  {
+   "d": "2026-12-04",
+   "who": "Michael Hartnett",
+   "src": "Morningstar",
+   "t": "Bank of America's chief strategist says bond yields are flashing the warning that preceded the 2008 crash, with ten central banks hiking rates in December.",
+   "u": "https://www.morningstar.com/news/marketwatch/20261204156/bond-yields-are-flashing-the-warning-that-preceded-the-2008-crash-and-japans-real-estate-bust-says-bank-of-america-strategist"
+  },
+  {
+   "d": "2026-12-04",
+   "who": null,
+   "src": "Motley Fool",
+   "t": "The S&P 500's Shiller P/E has topped 40 only twice since 1871, during the dot-com bubble and now, leaving investors uneasy about 2027.",
+   "u": "https://www.fool.com/investing/2026/12/04/the-stock-market-is-doing-something-it-s-only-done-twice-since-1871-should-you-be-worried-for-2027/"
   }
  ]
 }
