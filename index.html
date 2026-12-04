@@ -29,7 +29,7 @@ h1{font:700 clamp(28px,5vw,42px)/1.1 var(--display);margin:0;text-wrap:balance}
   <header>
     <div class="brand">TSA Wealth Management</div>
     <h1>Pick any day. There was a reason to sell.</h1>
-    <p class="lede">Every date since the March 2009 low had a headline, a forecast or a fear that could have talked an investor out of the market. Choose a day and see what was being said, then see what the index did afterward.</p>
+    <p class="lede">Every day, someone is predicting bad things. This log records the headlines, forecasts and fears that could talk an investor out of the market, starting November 30, 2026. Choose a day and see what was being said, then see what the index did afterward.</p>
   </header>
 </main>
 
@@ -55,10 +55,10 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(-
       <button type="button" id="next">Later reason</button>
       <button type="button" id="rand">Random day</button>
     </div>
-    <svg id="chart" role="img" aria-label="S&amp;P 500 daily closing level, December 2016 to December 2026, with markers for dated reasons to sell"></svg>
+    <svg id="chart" role="img" aria-label="S&amp;P 500 daily closing level from November 30, 2026, with markers for dated reasons to sell"></svg>
     <div class="readout" id="readout" aria-live="off"></div>
     <div class="legend"><span><i></i>Historical reason to sell</span><span><i style="background:var(--panel);border:2.5px solid var(--alarm);width:11px;height:11px"></i>Daily feed item</span><span>Click the chart or a dot to jump to that day</span></div>
-    <p class="note">The daily line begins December 5, 2016. Reasons from 2009 onward are available through the date picker.</p>
+    <p class="note">The daily line begins November 30, 2026. A new reason to sell is added every day.</p>
   </section>
 </div>
 
@@ -110,7 +110,7 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(-
 <div class="wrap" style="padding-top:0;padding-bottom:0">
   <section class="panel bears" aria-label="Permabear ledger">
     <h2>The permabear ledger</h2>
-    <p class="era" style="margin:0">Some commentators have warned of a crash for years. Each entry shows the date of the warning, the S&amp;P 500 close that day where daily data is available, and the latest close. These are paraphrases of public remarks, linked to the source.</p>
+    <p class="era" style="margin:0">A running index of crash calls from the commentators we track, logged as they make them. Each entry shows the date of the warning, the S&amp;P 500 close that day where daily data is available, and the latest close. These are paraphrases of public remarks, linked to the source.</p>
     <div id="bears" class="bears"></div>
   </section>
 </div>
@@ -128,7 +128,7 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(-
 <script>
 (function(){
 var MON=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
-var MIN="2009-03-09",D,S,ts=[],dates=[],cl=[],events=[],eras=[],bears=[],sel,svg=document.getElementById("chart");
+var MIN="2026-11-30",D,S,ts=[],dates=[],cl=[],events=[],eras=[],bears=[],sel,svg=document.getElementById("chart");
 function $(i){return document.getElementById(i)}
 function el(tag,cls,txt){var e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e}
 function fd(s){var p=s.split("-").map(Number);return MON[p[1]-1]+" "+p[2]+", "+p[0]}
@@ -167,7 +167,7 @@ function render(){
   c.appendChild(g);
   c.appendChild(el("p","note","Price changes only, dividends excluded. Past performance is not indicative of future results."));
  }else{
-  c.appendChild(el("p","note","Daily index data begins December 5, 2016, so no closing level is shown for this date."));
+  c.appendChild(el("p","note","Daily index data begins November 30, 2026, so no closing level is shown for this date."));
  }
  draw();
 }
