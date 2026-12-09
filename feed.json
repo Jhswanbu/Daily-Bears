@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-08",
+ "updated": "2026-12-09",
  "start": "2026-11-30",
  "items": [
   {
@@ -176,6 +176,34 @@
    "src": "YouTube",
    "t": "Said the market bubble has already burst and warned of a wealth-destruction event unseen in 200 years of capitalism.",
    "u": "https://www.youtube.com/watch?v=rB2x1H3sc8A"
+  },
+  {
+   "d": "2026-12-08",
+   "who": "Mike McGlone",
+   "src": "COINOTAG",
+   "t": "Warned Bitcoin may be the first domino in a wider sell-off reaching gold and stocks, with Fed tightening under Warsh set to end the \"everything bubble.\"",
+   "u": "https://en.coinotag.com/mcglone-bitcoin-btc-wider-crash-treasury-yields-5"
+  },
+  {
+   "d": "2026-12-08",
+   "who": null,
+   "src": "Motley Fool",
+   "t": "Flagged the Shiller P/E flashing a warning for only the sixth time in 156 years, with history clear that lofty valuations precede painful stretches for the S&P 500.",
+   "u": "https://www.fool.com/investing/2026/12/08/the-stock-market-just-flashed-a-warning-for-only-the-6th-time-in-156-years-and-history-is-clear-about-where-the-s-and-p-500-is-headed-next/"
+  },
+  {
+   "d": "2026-12-09",
+   "who": "Bill Strazzullo",
+   "src": "Reuters",
+   "t": "Said he has been negative that the market is putting in an important top, with the AI trade unraveling, inflation still a major issue and the Fed tightening.",
+   "u": "https://q106fm.com/2026/12/09/instant-view-fed-unanimously-raises-rates-by-a-quarter-point/"
+  },
+  {
+   "d": "2026-12-09",
+   "who": null,
+   "src": "AInvest",
+   "t": "Warned the Fed's hawkish outlook has the S&P 500 testing critical support at 7,200, with the dot plot signaling at least two more rate hikes in 2027.",
+   "u": "https://www.ainvest.com/news/fed-delivers-hawkish-outlook-s-and-p-500-tests-critical-7200-support-as-dot-plot-signals-two-more-rate-hikes-in-2027-2612/"
   }
  ]
 }
