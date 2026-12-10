@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-09",
+ "updated": "2026-12-10",
  "start": "2026-11-30",
  "items": [
   {
@@ -139,7 +139,7 @@
    "d": "2026-12-07",
    "who": null,
    "src": "OddsShopper",
-   "t": "Kalshi traders are hoarding the S&P 500 below 4,000 by year-end contract — a 45% crash bet — making it the most-owned rung on the board.",
+   "t": "Kalshi traders are hoarding the S&P 500 below 4,000 by year-end contract \u2014 a 45% crash bet \u2014 making it the most-owned rung on the board.",
    "u": "https://www.oddsshopper.com/articles/prediction-markets/sp-500-below-4000-december-2026-model-verdict"
   },
   {
@@ -204,6 +204,34 @@
    "src": "AInvest",
    "t": "Warned the Fed's hawkish outlook has the S&P 500 testing critical support at 7,200, with the dot plot signaling at least two more rate hikes in 2027.",
    "u": "https://www.ainvest.com/news/fed-delivers-hawkish-outlook-s-and-p-500-tests-critical-7200-support-as-dot-plot-signals-two-more-rate-hikes-in-2027-2612/"
+  },
+  {
+   "d": "2026-12-10",
+   "who": "Robert Kiyosaki",
+   "src": "Blockonomi",
+   "t": "Warned the global fiat currency system could collapse in 2027 under excessive government borrowing, leaving savers of fake money the next poor.",
+   "u": "https://blockonomi.com/robert-kiyosaki-warns-of-potential-global-fiat-currency-collapse-in-2027/"
+  },
+  {
+   "d": "2026-12-10",
+   "who": "Elon Musk",
+   "src": "TheStreet",
+   "t": "Said the AI data center debt crisis is already here after Nscale paused its West Virginia build, warning there is little hope for borrowers without investment-grade ratings or other income.",
+   "u": "https://www.thestreet.com/investing/stocks/elon-musk-stark-signal-meta-stock-investors"
+  },
+  {
+   "d": "2026-12-10",
+   "who": "Chris Beauchamp",
+   "src": "FXStreet",
+   "t": "Said the race to sell equities is intensifying with classic bear-market volatility, warning the 2018 parallel is in effect and this time the Fed is not riding to the rescue.",
+   "u": "https://www.fxstreet.com/news/race-to-sell-equities-intensifies-202612101701"
+  },
+  {
+   "d": "2026-12-10",
+   "who": null,
+   "src": "Sell The News",
+   "t": "Turned bearish on US large-cap stocks for the next two to four quarters, saying a still-hiking Fed and the first crack in AI data-center financing leave stocks little room for error.",
+   "u": "https://sellthenews.org/research/topic/december-equity-selloff/2026-12-10"
   }
  ]
 }
