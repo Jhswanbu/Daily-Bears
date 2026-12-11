@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-10",
+ "updated": "2026-12-11",
  "start": "2026-11-30",
  "items": [
   {
@@ -139,7 +139,7 @@
    "d": "2026-12-07",
    "who": null,
    "src": "OddsShopper",
-   "t": "Kalshi traders are hoarding the S&P 500 below 4,000 by year-end contract \u2014 a 45% crash bet \u2014 making it the most-owned rung on the board.",
+   "t": "Kalshi traders are hoarding the S&P 500 below 4,000 by year-end contract — a 45% crash bet — making it the most-owned rung on the board.",
    "u": "https://www.oddsshopper.com/articles/prediction-markets/sp-500-below-4000-december-2026-model-verdict"
   },
   {
@@ -232,6 +232,34 @@
    "src": "Sell The News",
    "t": "Turned bearish on US large-cap stocks for the next two to four quarters, saying a still-hiking Fed and the first crack in AI data-center financing leave stocks little room for error.",
    "u": "https://sellthenews.org/research/topic/december-equity-selloff/2026-12-10"
+  },
+  {
+   "d": "2026-12-11",
+   "who": "Harry Dent",
+   "src": "YouTube",
+   "t": "Said leading stocks in the three leading sectors have already crashed closer to 50%, suggesting the first sharp crash that ends the bubble is underway.",
+   "u": "https://www.youtube.com/watch?v=__0lB7vaK00"
+  },
+  {
+   "d": "2026-12-11",
+   "who": "Mary Anne and Pamela Aden",
+   "src": "MoneyShow",
+   "t": "Recommend using rebounds to sell stocks and move into cash, warning a bear market could still bring significant drops after the last three averaged 47%.",
+   "u": "https://www.moneyshow.com/articles/tradingidea-65721/"
+  },
+  {
+   "d": "2026-12-11",
+   "who": "Mike McGlone",
+   "src": "TradingView",
+   "t": "Said plunging Bitcoin, decades-high Treasury yields and Fed restraint signal overdue reversion in US stocks, keeping a 20% drop as his base case.",
+   "u": "https://www.tradingview.com/news/u_today:c78303a5e094b:0-bitcoin-s-2022-repeat-threatens-u-s-stocks-with-20-correction/"
+  },
+  {
+   "d": "2026-12-11",
+   "who": "Emmanuel Cau",
+   "src": "Sell The News",
+   "t": "Barclays' strategist said a hawkish Fed has dampened Santa rally hopes, reviving the December 2018 parallel that preceded a roughly 20% equity drawdown.",
+   "u": "https://sellthenews.org/live/news/cnbc-live-hawkish-fed-weakens-chances-for-santa-rally-says-barclays-a4443a2fb454853e"
   }
  ]
 }
