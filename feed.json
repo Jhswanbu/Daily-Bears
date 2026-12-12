@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-11",
+ "updated": "2026-12-12",
  "start": "2026-11-30",
  "items": [
   {
@@ -260,6 +260,41 @@
    "src": "Sell The News",
    "t": "Barclays' strategist said a hawkish Fed has dampened Santa rally hopes, reviving the December 2018 parallel that preceded a roughly 20% equity drawdown.",
    "u": "https://sellthenews.org/live/news/cnbc-live-hawkish-fed-weakens-chances-for-santa-rally-says-barclays-a4443a2fb454853e"
+  },
+  {
+   "d": "2026-12-12",
+   "who": "Rob Isbitts",
+   "src": "Barchart",
+   "t": "Warned this Christmas looks a lot like 2018 and could deliver a nasty bear market, saying he is holding low net equity exposure and staying cash- and bond-heavy.",
+   "u": "https://www.barchart.com/story/news/9256850/this-christmas-season-is-looking-a-lot-like-2018-prepare-for-santa-to-deliver-a-nasty-bear-market-in-stocks"
+  },
+  {
+   "d": "2026-12-12",
+   "who": "Todd Schoenberger",
+   "src": "YouTube",
+   "t": "Told CNN the worst of the AI sell-off is not over, calling it an AI financing correction and warning investors should expect further selling into year-end.",
+   "u": "https://www.youtube.com/watch?v=u5adB8k01uI"
+  },
+  {
+   "d": "2026-12-12",
+   "who": "Jim Cramer",
+   "src": "TheStreet",
+   "t": "Warned being aggressive will crush investors after the Fed hike, declaring the Fed put is over and cautioning anyone fooling around on margin.",
+   "u": "https://www.thestreet.com/investing/stocks/jim-cramer-warns-stock-market-investors-against-aggressive-bets-after-fed-move"
+  },
+  {
+   "d": "2026-12-12",
+   "who": null,
+   "src": "Seeking Alpha",
+   "t": "Said technical and fundamental indicators point to a primary market downtrend, with rallies counter-trend and unlikely to last as the AI trade drags on the S&P 500.",
+   "u": "https://seekingalpha.com/article/4977364-the-1-minute-market-report-december-12-2026"
+  },
+  {
+   "d": "2026-12-12",
+   "who": "Michael J. Kramer",
+   "src": "TalkMarkets",
+   "t": "Warned systematic funds are selling regardless of the news in a negative-gamma regime where selling begets more selling, with a break in Nvidia setting up a much steeper decline.",
+   "u": "https://talkmarkets.com/article/liquidity-flows-are-weighing-on-the-sp-500-and-the-stock-market"
   }
  ]
 }
