@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-12",
+ "updated": "2026-12-13",
  "start": "2026-11-30",
  "items": [
   {
@@ -295,6 +295,41 @@
    "src": "TalkMarkets",
    "t": "Warned systematic funds are selling regardless of the news in a negative-gamma regime where selling begets more selling, with a break in Nvidia setting up a much steeper decline.",
    "u": "https://talkmarkets.com/article/liquidity-flows-are-weighing-on-the-sp-500-and-the-stock-market"
+  },
+  {
+   "d": "2026-12-13",
+   "who": "Peter Schiff",
+   "src": "TradingView",
+   "t": "Warned that if the Fed actually ran restrictive policy \"everything would collapse\" — stocks, housing, bonds and the banking system — and that home prices are about to plunge.",
+   "u": "https://www.tradingview.com/news/stocktwits:5705cd730094b:0-peter-schiff-sounds-alarm-on-housing-stocks-and-banking-system-everything-would-collapse/"
+  },
+  {
+   "d": "2026-12-13",
+   "who": "Michael Hartnett",
+   "src": "BlockBeats",
+   "t": "Stayed risk-off for a ninth straight week, warning the market badly underprices a hard landing and that crowded defensive blue chips will become the best short targets when allocators are forced to sell.",
+   "u": "https://en.theblockbeats.news/flash/382581"
+  },
+  {
+   "d": "2026-12-13",
+   "who": "Kevin Katovic",
+   "src": "kevinkatovic.com",
+   "t": "Declared the tech bubble has burst and predicted the most vicious sell-off in market history starts Monday, with the S&P 500 below 6,000 before year-end and near 5,600 by late December.",
+   "u": "https://www.kevinkatovic.com/tech-bubble-has-burst-sp-500-below-6000-market-crash/"
+  },
+  {
+   "d": "2026-12-13",
+   "who": "Adam Schiff",
+   "src": "Standard Topic",
+   "t": "Warned an AI debt bust built on opaque, circular borrowing could make the 2008 mortgage crisis look small, with no taxpayer bailout coming for investors.",
+   "u": "https://www.standardtopic.com/story/34718/warnings-about-ai-debt-bust-risks"
+  },
+  {
+   "d": "2026-12-13",
+   "who": "Ed Dowd",
+   "src": "Thoughtful Money",
+   "t": "Called the AI bubble officially burst, rating the fallout an 8 on a Richter scale and warning Nvidia chips will be on eBay within two years like Cisco routers after the dot-com bust.",
+   "u": "https://dyorfunds.com/podcasts/thoughtful-money-with-adam-taggart/ed-dowd-the-a-i-bust-has-officially-begun"
   }
  ]
 }
