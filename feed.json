@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-14",
+ "updated": "2026-12-15",
  "start": "2026-11-30",
  "items": [
   {
@@ -365,6 +365,41 @@
    "src": "FxPro",
    "t": "Warned the S&P 500 risks being left without the Fed's put, with slowing AI investment and high rates making rallies a reason to sell into 2027.",
    "u": "https://fxpro.news/market-overview/sp-500-risks-being-left-without-the-feds-put/"
+  },
+  {
+   "d": "2026-12-15",
+   "who": "Marc Faber",
+   "src": "SilverTrade",
+   "t": "Warned the greatest bubble in the history of capitalism has already burst, with markets facing an 80% or greater decline, half the AI sector going to zero and a recession becoming obvious in January.",
+   "u": "https://silvertrade.com/news/precious-metals/silver-news/the-greatest-depression-dr-doom-warns-markets-will-crash-80-half-the-ai-sector-will-go-to-zero/"
+  },
+  {
+   "d": "2026-12-15",
+   "who": "Peter Schiff",
+   "src": "CryptoNews",
+   "t": "Warned Bitcoin could crash another 94% to around $3,000 if it fails to hold key long-term support, saying holders face the largest annual dollar loss in its history.",
+   "u": "https://cryptonews.net/news/bitcoin/33900401/"
+  },
+  {
+   "d": "2026-12-15",
+   "who": "Jim Rogers",
+   "src": "MarketSanity",
+   "t": "Said he has sold out of almost everything except his gold and silver, which are not for sale, while holding dollars he calls terribly flawed.",
+   "u": "https://marketsanity.com/jim-rogers-my-gold-and-silver-are-not-for-sale/"
+  },
+  {
+   "d": "2026-12-15",
+   "who": "Dubravko Lakos-Bujas",
+   "src": "The WealthAdvisor",
+   "t": "JPMorgan's strategist cut his 2027 S&P 500 target and warned the Fed could turn the correction into a 20% rout, pushing stocks into bear-market territory.",
+   "u": "https://www.thewealthadvisor.com/article/jpmorgan-warns-fed-could-turn-stock-market-correction-20-rout"
+  },
+  {
+   "d": "2026-12-15",
+   "who": "Jan Hatzius",
+   "src": "The WealthAdvisor",
+   "t": "Goldman Sachs' chief economist raised US recession odds to 20% and warned monetary policy is the biggest risk, with the Fed potentially pushing the economy over the edge.",
+   "u": "https://www.thewealthadvisor.com/article/goldman-sachs-raises-recession-odds-warns-fed-could-push-economy-over-edge"
   }
  ]
 }
