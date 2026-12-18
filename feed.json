@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-17",
+ "updated": "2026-12-18",
  "start": "2026-11-30",
  "items": [
   {
@@ -470,6 +470,41 @@
    "src": "Ground News",
    "t": "Said Bitcoin could fall below $20,000 or even $10,000 next year, citing charts pointing to a potential 94% decline if critical support fails.",
    "u": "https://ground.news/article/could-bitcoin-fall-below-10-000-in-2027-chatgpt-responds-to-peter-schiffs-argument_146b8e"
+  },
+  {
+   "d": "2026-12-18",
+   "who": null,
+   "src": "BigGo Finance",
+   "t": "Bank of America strategists warned the Nasdaq 100 could plunge 28% peak to trough and the S&P 500 22% to 6,275, saying the bigger the bubble, the deeper the bust.",
+   "u": "https://finance.biggo.com/news/7c403015-cb23-40e4-84c7-1d33c596ee1d"
+  },
+  {
+   "d": "2026-12-18",
+   "who": null,
+   "src": "Cointime",
+   "t": "KPMG assigned a 30% probability to a bear scenario in which the S&P 500 falls 25% in the first quarter of 2027 and another 10% in the second, alongside a mild recession.",
+   "u": "https://cointime.cloud/en/post/80280.html"
+  },
+  {
+   "d": "2026-12-18",
+   "who": "Fabio Bassi",
+   "src": "Barron's",
+   "t": "JPMorgan's cross-asset strategist warned a hawkish Fed, softening economy and fading AI investment could create a negative feedback loop of wider credit spreads, weaker earnings and further equity declines in 2027.",
+   "u": "https://www.barrons.com/articles/stock-market-federal-reserve-ai-jpmorgan-6831ef1b"
+  },
+  {
+   "d": "2026-12-18",
+   "who": "Peter Schiff",
+   "src": "defi.com",
+   "t": "Warned on X that Bitcoin could crash to $16,500, an 87% fall from its 2025 record that would be the third-biggest percentage decline ever and wipe out nearly four years of gains.",
+   "u": "https://www.defi.com/news/article/bitcoin-to-16-500-peter-schiff-predicts-third-biggest-declin-vgqxb/"
+  },
+  {
+   "d": "2026-12-18",
+   "who": "Michael R. Strain",
+   "src": "GazeWire",
+   "t": "Put the odds of a US recession in 2027 as high as one in four, citing persistent inflation, higher interest rates and slowing AI-related capital investment.",
+   "u": "https://gazewire.com/economy/macroeconomics/fed-hawkishness-and-cooling-ai-capex-put-a-one-in-four-2027-us-recession-in-view"
   }
  ]
 }
