@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-18",
+ "updated": "2026-12-19",
  "start": "2026-11-30",
  "items": [
   {
@@ -505,6 +505,41 @@
    "src": "GazeWire",
    "t": "Put the odds of a US recession in 2027 as high as one in four, citing persistent inflation, higher interest rates and slowing AI-related capital investment.",
    "u": "https://gazewire.com/economy/macroeconomics/fed-hawkishness-and-cooling-ai-capex-put-a-one-in-four-2027-us-recession-in-view"
+  },
+  {
+   "d": "2026-12-19",
+   "who": "David Woo",
+   "src": "Finbold",
+   "t": "Warned Nvidia's 50% crash from its October highs could be just the beginning of a broader AI investment unwind, calling the rebound a technical squeeze rather than a turn.",
+   "u": "https://finbold.com/nvidias-50-crash-could-be-just-the-beginning-economist-warns/"
+  },
+  {
+   "d": "2026-12-19",
+   "who": "Chris Whalen",
+   "src": "YouTube",
+   "t": "Said recession risk is 'very definitely' higher in 2027 and something policymakers do not anticipate is likely to break, with credit his top concern and bank stocks 'dead money' to be short or neutral.",
+   "u": "https://www.youtube.com/watch?v=wNQNNU9cEMk"
+  },
+  {
+   "d": "2026-12-19",
+   "who": "Andy Constan",
+   "src": "Excess Returns",
+   "t": "Named five 'poisons' for stocks in 2027 — AI financing costs, persistently high rates, uncut earnings forecasts, a hawkish Fed and stocks churning below their highs — expecting equities to tilt lower into next year.",
+   "u": "https://chorusmcp.com/episodes/excess-returns/2026-12-19-the-five-poisons-for-stocks-in-2027-andy-constan-on-the-building"
+  },
+  {
+   "d": "2026-12-19",
+   "who": "Mark Zandi",
+   "src": "Prof G Markets",
+   "t": "Warned the Fed is 'playing with fire' with further hikes, saying something is going to break at higher-for-longer rates and risking real damage to the financial system and economy.",
+   "u": "https://chorusmcp.com/episodes/prof-g-markets/2026-12-18-mark-zandi-the-fed-is-playing-with-fire-in-2027"
+  },
+  {
+   "d": "2026-12-19",
+   "who": "Rich Privorotsky",
+   "src": "Cointime",
+   "t": "Goldman's strategist likened the semiconductor squeeze to a bear-market rally, warning the year-end rally's four supports all expire in early January.",
+   "u": "https://cointime.cloud/en/post/82539.html"
   }
  ]
 }
